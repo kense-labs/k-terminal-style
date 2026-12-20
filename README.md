@@ -1,6 +1,6 @@
 # k-terminal-style
 
-K1246 · 样式主题 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1246 · 样式主题 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 终端 SGR 样式合并与色彩能力降级器，根据终端色深（单色/16色/256色）将前背景色与粗体斜体属性归一化。
 
@@ -11,7 +11,7 @@ K1246 · 样式主题 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import terminal_style;`：
 
 ```sh
-k add kense-labs/k-terminal-style --version "^0.1.0"
+k add kense-labs/k-terminal-style --version "^0.1.1"
 k lock
 k audit
 ```

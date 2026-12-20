@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `ef1719c68a5252392460be2d54752bef93a88a97`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `90b26d2673c05317a3939103ca9b7763d55d68ad`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为终端 SGR 样式合并与色彩能力降级器，根据终端色深（单色/16色/256色）将前背景色与粗体斜体属性归一化。
 - [独立判据及枚举](model.k) 生成 48 个观察值，期望为真的有 12 个，为假的有 36 个。
 - 输入边界为色彩模式、前景色索引与属性位掩码组合共 48 组终端样式解析验证。
-- 契约文件 SHA-256 为 `ab5208de87d726ab1cca581f64e36580b81baee3a78ddf860df66522bcc1eaa6`。
+- 契约文件 SHA-256 为 `b3e82e743b9878aaa4ba20a14e170cfa338c133d6bc385f4e6e70f41f306bc36`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    let out_fg = core::degrade_color(fg_idx, color_cap);` 改为 `    let out_fg = fg_idx;` 后，第 27 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    let out_fg = terminal_style_core::degrade_color(fg_idx, color_cap);` 改为 `    let out_fg = fg_idx;` 后，第 27 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
