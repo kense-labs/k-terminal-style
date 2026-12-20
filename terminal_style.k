@@ -1,7 +1,7 @@
 namespace terminal_style;
 
 import std;
-import .internal.core;
+import .internal.terminal_style_core;
 
 struct ResolvedStyle {
     ok:    bool = false,
@@ -24,6 +24,6 @@ fn resolve_style(fg_idx: i64, attrs: i64, color_cap: i64) -> ResolvedStyle {
     if color_cap == 0 {
         return ResolvedStyle { ok: true, rc: 0, fg: 0, attrs: attrs };
     }
-    let out_fg = core::degrade_color(fg_idx, color_cap);
+    let out_fg = terminal_style_core::degrade_color(fg_idx, color_cap);
     return ResolvedStyle { ok: true, rc: 0, fg: out_fg, attrs: attrs };
 }
